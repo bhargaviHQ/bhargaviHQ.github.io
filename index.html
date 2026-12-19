@@ -1,619 +1,483 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Bhargavi Sriram – Data Engineer &amp; Data Scientist</title>
-  <meta name="description" content="Portfolio of Bhargavi Sriram – Data Engineer and Data Scientist based in Seattle, WA. Expert in scalable data pipelines, ML solutions, Python, SQL, Apache Spark, and cloud platforms.">
-  <meta name="keywords" content="Bhargavi Sriram, Data Engineer, Data Scientist, Python, SQL, Apache Spark, AWS, Machine Learning, Seattle, Portfolio">
-  <meta name="author" content="Bhargavi Sriram">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhargavi Sriram</title>
+<meta name="description" content="Bhargavi Sriram, Senior Data Engineer in Seattle. Spark and lakehouse platforms, change data capture, and open source work on Apache Airflow and Ibis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#111112;--raise:#1a1a1c;--line:#2b2b2e;--ink:#f7f7f5;--soft:#b9b9b6;--dim:#8d8d8a;
+--kw:#ff6b9d;--str:#ffe08a;--fn:#7fd4ff;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 var(--sans);overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--kw);text-underline-offset:4px;text-decoration-thickness:1.5px}
+a:hover{color:var(--kw)}
+:focus-visible{outline:2px solid var(--fn);outline-offset:3px}
+::selection{background:var(--kw);color:#000}
+h1,h2,h3,h4{font-family:var(--mono);line-height:1.12;margin:0;letter-spacing:-.03em}
+p{margin:0;max-width:68ch}
+b{font-weight:600;color:var(--ink)}
+code,pre{font-family:var(--mono)}
+code{font-size:.9em;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,18px)}
+section{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
+.k{color:var(--kw)}.s{color:var(--str)}.f{color:var(--fn)}.c{color:var(--dim)}
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Bhargavi Sriram – Data Engineer &amp; Data Scientist">
-  <meta property="og:description" content="Portfolio of Bhargavi Sriram – building intelligent data systems in Seattle, WA.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="images/user-pic-01.jpeg">
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);font:500 14px var(--mono)}
+nav .wrap{display:flex;gap:26px;align-items:center;height:58px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--soft);padding-block:12px}
+nav a:first-child{color:var(--ink);font-weight:700;margin-right:auto}
+nav a:hover,nav a.on{color:var(--kw)}
 
-  <!-- Inline SVG favicon with initials -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230ea5e9'/><text x='50' y='68' font-family='Arial Black,Arial' font-weight='900' font-size='46' fill='white' text-anchor='middle'>BS</text></svg>">
+.hero{border:0;padding-block:clamp(44px,7vw,96px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:800;letter-spacing:-.06em;line-height:.98}
+.hero .role{font:500 clamp(17px,1.7vw,21px)/1.4 var(--mono);color:var(--kw);margin-top:22px}
+.hero .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--soft);margin-top:18px;max-width:40ch}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;font:500 15px var(--mono)}
+.links a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid #4a4a4e;border-radius:6px;text-decoration:none}
+.links a:first-child{background:var(--ink);color:#080808;border-color:var(--ink)}
+.links a:hover{background:var(--kw);border-color:var(--kw);color:#080808}
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+.ide{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-family:var(--mono)}
+.tabs{display:flex;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs button{flex:none;min-height:46px;padding:0 17px;background:none;border:0;border-right:1px solid var(--line);color:var(--dim);font:500 14px var(--mono);cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 2px var(--kw)}
+.sql{margin:0;padding:20px 20px 18px;font-size:clamp(14px,1.25vw,16px);line-height:1.75;min-height:170px;white-space:pre-wrap}
+.out{border-top:1px solid var(--line);background:#0c0c0d;min-height:246px;padding:6px 20px 16px}
+.out table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+.out th{text-align:left;color:var(--fn);font-weight:500;padding:10px 14px 8px 0;border-bottom:1px solid var(--line)}
+.out td{padding:9px 14px 9px 0;border-bottom:1px solid #1d1d1f;vertical-align:top}
+.out td:not(:first-child){color:var(--str)}
 
-  <!-- Bootstrap 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.head h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;letter-spacing:-.05em}
+.head p{color:var(--soft)}
 
-  <!-- Font Awesome 6 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+.repo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,5vw,72px);padding-block:clamp(32px,4vw,52px);border-top:1px solid var(--line)}
+.repo:first-of-type{border-top:0;padding-top:0}
+.repo h3{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.05em}
+.repo h3 a{text-decoration:none}
+.repo .about{color:var(--soft);margin-top:12px}
+.contrib{display:block;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.contrib:first-child{padding-top:4px}
+.contrib:last-child{border:0}
+.contrib strong{display:block;font:500 17px/1.4 var(--mono);letter-spacing:-.02em;text-decoration:underline;text-decoration-color:#55555a;text-underline-offset:5px;text-decoration-thickness:1px}
+.contrib span{display:block;color:var(--soft);font-size:16px;margin-top:5px;max-width:66ch}
+.more{border-top:1px solid var(--line);margin-top:-1px}.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:500 15px var(--mono);color:var(--kw);list-style:none}.more summary::-webkit-details-marker{display:none}.more summary::before{content:'+';margin-right:10px}.more[open] summary::before{content:'-'}
+.contrib:hover{color:inherit}.contrib:hover strong{color:var(--kw);text-decoration-color:var(--kw)}
+.snip{margin:22px 0 0;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:13.5px;line-height:1.7;white-space:pre;overflow-x:auto}
 
-  <!-- Portfolio CSS -->
-  <link rel="stylesheet" href="css/portfolio.css">
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(28px,5vw,72px);padding-block:clamp(40px,5vw,72px);border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.who{align-self:start;position:sticky;top:90px}
+.who h3{font-size:clamp(30px,3.7vw,46px);font-weight:800;letter-spacing:-.055em}
+.who .title{font:500 16px/1.5 var(--mono);color:var(--kw);margin-top:12px}
+.who .meta{color:var(--dim);font-size:15.5px;margin-top:4px}
+.who .stack{font:400 14px/1.8 var(--mono);color:var(--soft);margin-top:18px}
+.job .intro{font-size:clamp(19px,1.7vw,22px);line-height:1.5}
+.did{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,3vw,44px);margin-top:32px}
+.did h4{font-size:17px;font-weight:700;margin-bottom:8px;line-height:1.35}
+.did p{color:var(--soft);font-size:16px}
+.bars{margin-top:34px;padding:22px 24px 24px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font:400 14px/1.4 var(--mono);display:grid;gap:22px}
+.bars div>em{display:block;font-style:normal;color:var(--ink);margin-bottom:8px;font-weight:500}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:14px;align-items:center;margin-top:5px;color:var(--dim)}
+.bar i{display:block;height:14px;background:#3d3d41;width:var(--w);min-width:3px}
+.bar.now{color:var(--str)}.bar.now i{background:var(--kw)}
+
+.hf .head h2,.hf .feat h3,.hf .trio h3{color:var(--str)}
+.hf a{text-decoration-color:var(--str)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(28px,5vw,72px);align-items:center;padding-bottom:clamp(40px,5vw,64px)}
+.feat h3{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.05em}
+.feat p,.trio p{color:var(--soft);margin-top:14px}
+.go{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font:500 15px/1.5 var(--mono)}
+.go a{padding-block:8px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,2.6vw,34px);font-family:var(--mono)}
+.chart h4{font-size:16px;font-weight:500;line-height:1.45;letter-spacing:-.01em}
+.chart .row{margin-top:22px}
+.chart .row span{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:#b9b9b6}
+.chart .row b{color:#f7f7f5;font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.05em}
+.chart .row u{display:block;height:18px;background:#2a2a2d;margin-top:8px;text-decoration:none}
+.chart .row u i{display:block;height:100%;width:var(--w);background:#77777c}
+.chart .row.now u i{background:#ffe08a}
+.chart p{font:400 13.5px/1.55 var(--mono);color:#a5a5a2;margin-top:20px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,3vw,44px);border-top:1px solid var(--line);padding-top:36px}
+.trio h3{font-size:21px;font-weight:800}
+.trio p{font-size:16px}
+
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{height:210px;background:#0c0c0d;border-bottom:1px solid var(--line);padding:20px 24px;font:400 13px/1.5 var(--mono);color:var(--soft);display:flex;flex-direction:column;justify-content:center}
+.card .body{padding:24px 24px 26px}
+.card h3{font-size:22px;font-weight:800}
+.card h3 a{text-decoration:none}
+.card p{color:var(--soft);font-size:16px;margin-top:10px}
+.card .tech{font:400 13.5px/1.6 var(--mono);color:var(--fn);margin-top:14px}
+#files{width:100%;height:124px;display:block}
+.flow{display:flex;align-items:center}
+.flow span{flex:none;border:1px solid #55555a;border-radius:5px;padding:7px 9px;color:var(--ink);font-size:12.5px;background:var(--panel)}
+.flow i{flex:1;height:1px;background:var(--kw);min-width:6px}
+.art .cap{margin-top:14px;font:inherit;color:var(--soft)}
+
+.edu{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(28px,5vw,72px)}
+.paper h3{font-size:clamp(23px,2.5vw,32px);line-height:1.25;font-weight:700}
+.paper p{color:var(--soft);margin-top:16px}
+.deg{border-bottom:1px solid var(--line);padding:16px 0}
+.deg:first-child{padding-top:0}.deg:last-child{border:0}
+.deg strong{display:block;font:700 17px/1.4 var(--mono);letter-spacing:-.02em}
+.deg span{color:var(--soft);font-size:16px}
+footer{background:var(--ink);color:#080808}
+footer .wrap{padding-block:clamp(52px,7vw,96px)}
+footer h2{font-size:clamp(34px,5.4vw,68px);font-weight:800;letter-spacing:-.06em}
+footer p{margin-top:18px;max-width:52ch}
+footer .go{font-size:17px;margin-top:26px}
+footer a:hover{color:#c2185b}
+
+@media(max-width:900px){.hero,.head,.repo,.job,.feat,.edu{grid-template-columns:minmax(0,1fr)}.who{position:static}.trio{grid-template-columns:minmax(0,1fr)}nav a:first-child{margin-right:8px}.hero .lead{max-width:56ch}}
+@media(max-width:680px){.did,.proj{grid-template-columns:minmax(0,1fr)}.sql,.out{padding-inline:15px}.out table{font-size:13px}.flow{flex-wrap:wrap;gap:6px}.flow i{display:none}.bars{padding:18px}.card .art{height:auto;min-height:190px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
-  <!-- ============================================================
-       NAVBAR
-  ============================================================ -->
-  <nav class="navbar navbar-expand-lg" id="mainNav" aria-label="Main navigation">
-    <div class="container">
-      <a class="navbar-brand" href="#hero">
-        <span class="brand-initials" aria-hidden="true">BS</span>
-        <span class="brand-name">Bhargavi Sriram</span>
-      </a>
-      <!-- Mobile: theme btn + hamburger -->
-      <div class="d-flex align-items-center gap-2 d-lg-none">
-        <button class="theme-btn" id="themeToggleMobile" aria-label="Toggle dark mode">
-          <i class="fas fa-moon" aria-hidden="true"></i>
-        </button>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#top">bhargavi.sriram</a>
+  <a href="#open-source">open source</a>
+  <a href="#experience">experience</a>
+  <a href="#hugging-face">hugging face</a>
+  <a href="#projects">projects</a>
+  <a href="#research">research</a>
+  <a href="#contact">contact</a>
+</div></nav>
+
+<main>
+<header class="wrap hero" id="top">
+  <div>
+    <h1>Bhargavi Sriram</h1>
+    <p class="role">Senior Data Engineer, Seattle</p>
+    <p class="lead">I rebuild slow, fragile data pipelines so they run fast and cheap.</p>
+    <div class="links">
+      <a href="https://github.com/bhargaviHQ">GitHub</a>
+      <a href="https://huggingface.co/bhargavis">Hugging Face</a>
+      <a href="https://www.linkedin.com/in/bhargavi-sriram/">LinkedIn</a>
+      <a href="mailto:bsriram@uw.edu">Email</a>
+    </div>
+  </div>
+  <div class="ide">
+    <div class="tabs" role="tablist" aria-label="Saved queries"></div>
+    <pre class="sql" id="sql"><span class="k">SELECT</span> job, before, after
+<span class="k">FROM</span> work</pre>
+    <div class="out" id="out" role="tabpanel" aria-live="polite"></div>
+  </div>
+</header>
+
+<section id="open-source"><div class="wrap">
+  <div class="head"><h2>Open source</h2></div>
+
+  <article class="repo">
+    <div>
+      <h3><a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3AbhargaviHQ">Apache Airflow</a></h3>
+      <p class="about">SQL data quality checks, and what they do when data is missing.</p>
+<pre class="snip"><span class="c"># orders has no rows for one of the two days</span>
+<span class="f">SQLIntervalCheckOperator</span>(
+    task_id=<span class="s">"check_revenue"</span>,
+    table=<span class="s">"orders"</span>,
+    metrics_thresholds={<span class="s">"SUM(amount)"</span>: 1.5},
+)
+
+<span class="c">before</span>  <span class="k">TypeError: '>' not supported between
+        instances of 'NoneType' and 'int'</span>
+<span class="c">after</span>   <span class="s">The following tests have failed: ...</span></pre>
+    </div>
+    <div>
+      <a class="contrib" href="https://github.com/apache/airflow/pull/78944"><strong>Interval checks that handle missing data</strong><span>Missing data fails the check cleanly instead of crashing the task.</span></a>
+      <a class="contrib" href="https://github.com/apache/airflow/pull/78249"><strong>SQLAlchemy statements in SQLExecuteQueryOperator</strong><span>Run <code>sa.select(...)</code> with bound parameters, compiled for the connection's database.</span></a>
+      <a class="contrib" href="https://github.com/apache/airflow/pull/78322"><strong>Threshold checks on NULL results</strong><span>An empty partition fails the check instead of raising a TypeError.</span></a>
+      <a class="contrib" href="https://github.com/apache/airflow/pull/79195"><strong>Retry behavior in SQLValueCheckOperator</strong><span>Respects <code>retry_on_failure=False</code> for NULL and non-numeric results.</span></a>
+      <a class="contrib" href="https://github.com/apache/airflow/pull/79379"><strong>Dynamic env_vars in @task.kubernetes</strong><span>Pods start when the variables come from another task as a dict.</span></a>
+      <a class="contrib" href="https://github.com/apache/airflow/issues/79099"><strong>NULL handling across the SQL check operators</strong><span>A comparison of how each operator treats NULL.</span></a>
+    </div>
+  </article>
+
+  <article class="repo">
+    <div>
+      <h3><a href="https://github.com/ibis-project/ibis/pulls?q=is%3Apr+author%3AbhargaviHQ">Ibis</a></h3>
+      <p class="about">The SQL compiler, and getting every backend to agree.</p>
+<pre class="snip"><span class="c"># upsert on a composite key</span>
+con.<span class="f">upsert</span>(
+    <span class="s">"events"</span>,
+    new_rows,
+    on=[<span class="s">"tenant_id"</span>, <span class="s">"entity_id"</span>],
+)</pre>
+    </div>
+    <div>
+      <a class="contrib" href="https://github.com/ibis-project/ibis/pull/12123"><strong>Upserts on composite keys</strong><span><code>upsert()</code> on several key columns, plus fixes for key-only tables.</span></a>
+      <a class="contrib" href="https://github.com/ibis-project/ibis/pull/12041"><strong>Recursive CTEs in the SQL compiler</strong><span>Keeps the RECURSIVE keyword when a WITH clause is rebuilt.</span></a>
+      <a class="contrib" href="https://github.com/ibis-project/ibis/pull/12161"><strong>Correct standard deviation on SQL Server and Oracle</strong><span>Uses the sample version, where results were silently wrong.</span></a>
+      <a class="contrib" href="https://github.com/ibis-project/ibis/pull/12122"><strong>Null-safe integer arrays from PySpark</strong><span>Integers stay integers when an array contains a null.</span></a>
+      <details class="more"><summary>Show more Ibis work</summary>
+      <a class="contrib" href="https://github.com/ibis-project/ibis/pull/12244"><strong>Timestamp filters on SQLite</strong><span>Date filters on loaded data return the right rows.</span></a>
+      <a class="contrib" href="https://github.com/ibis-project/ibis/pull/12142"><strong>pivot_wider with non-string names</strong><span>Column names from integers, booleans and nulls.</span></a>
+      <a class="contrib" href="https://github.com/ibis-project/ibis/pull/12013"><strong>Backend tests for catalog-qualified tables</strong><span>Covers <code>create_table</code> with a catalog and database.</span></a>
+      <a class="contrib" href="https://github.com/ibis-project/ibis/pull/12251"><strong>SQL compiler tests in CI</strong><span>Gets the compiler tests picked up by the core CI jobs.</span></a>
+      </details>
+    </div>
+  </article>
+
+  <article class="repo">
+    <div>
+      <h3><a href="https://github.com/pola-rs/polars/pulls?q=is%3Apr+author%3AbhargaviHQ">Polars</a></h3>
+      <p class="about">Type handling in the Rust core.</p>
+    </div>
+    <div>
+      <a class="contrib" href="https://github.com/pola-rs/polars/pull/29116"><strong>Schema of list set operations</strong><span>Correct schema when two lists hold different types.</span></a>
+    </div>
+  </article>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="head"><h2>Experience</h2></div>
+
+  <article class="job">
+    <div class="who">
+      <h3>Deep Sync</h3>
+      <p class="title">Senior Data Engineer</p>
+      <p class="meta">Aug 2025 to Dec 2026, Kirkland, WA</p>
+      <p class="stack">PySpark, EMR Serverless, Iceberg, StarRocks, Lambda, Step Functions, dbt, Debezium, SQL Server, Snowflake</p>
+    </div>
+    <div>
+      <p class="intro">Moved an identity data company's pipelines from legacy servers to AWS.</p>
+      <div class="bars">
+        <div><em>Monthly 2-billion-record build (about 5 TB)</em>
+          <div class="bar"><i style="--w:100%"></i>~30 days</div><div class="bar now"><i style="--w:1.4%"></i>under 10 h</div></div>
+        <div><em>Property data build</em>
+          <div class="bar"><i style="--w:100%"></i>25 h</div><div class="bar now"><i style="--w:12%"></i>3 h</div></div>
+        <div><em>Aggregation queries, p95 at 50 concurrent users</em>
+          <div class="bar"><i style="--w:100%"></i>4.4 s</div><div class="bar now"><i style="--w:4.1%"></i>0.18 s</div></div>
       </div>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#achievements">Achievements</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-          <li class="nav-item"><a class="nav-link" href="#outreach">Outreach</a></li>
-          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-        </ul>
-        <button class="theme-btn ms-lg-3 d-none d-lg-flex" id="themeToggle" aria-label="Toggle dark mode">
-          <i class="fas fa-moon" aria-hidden="true"></i>
-        </button>
+      <div class="did">
+        <div><h4>Legacy to serverless</h4><p>Migrated <b>~25 pipelines</b> for ~40 clients, each checked side by side against the old output. <b>Three servers retired.</b></p></div>
+        <div><h4>Largest build</h4><p>Hash-bucketed Iceberg tables removed <b>600 GB of shuffle</b> per run and turned <b>seven jobs into one</b>.</p></div>
+        <div><h4>Change data capture</h4><p>Syncs <b>75 tables</b> and about a million changes a night in <b>~3 minutes</b>, packaged as a reusable module.</p></div>
+        <div><h4>Query engine choice</h4><p>Benchmarked <b>five engines</b> on ~600M rows. StarRocks became the production standard.</p></div>
+        <div><h4>One data model</h4><p>Unified <b>10+ datasets</b> with conflicting types and codes, with personal data hashed or masked.</p></div>
+        <div><h4>Hourly enrichment</h4><p>Adds <b>~400 attributes</b> to about <b>10M app events</b> a day.</p></div>
       </div>
     </div>
-  </nav>
+  </article>
 
-  <!-- ============================================================
-       HERO SECTION
-  ============================================================ -->
-  <section id="hero">
-    <div class="container">
-      <div class="row align-items-center hero-row">
-        <div class="col-lg-7 hero-content fade-in">
-          <p class="hero-greeting">Hi, I'm</p>
-          <h1 class="hero-name">Bhargavi Sriram</h1>
-          <h2 class="hero-headline">I build intelligent data systems</h2>
-          <p class="hero-typed">
-            <span id="typed-text"></span><span class="typed-cursor" aria-hidden="true">|</span>
-          </p>
-          <p class="hero-bio">Senior Data Engineer &amp; Data Scientist with a passion for building scalable data pipelines, cloud-native infrastructure, and intelligent ML systems that drive real-world impact.</p>
-          <div class="hero-cta">
-            <a href="#about" class="btn-action-outline">
-              Explore More <i class="fas fa-arrow-down ms-2" aria-hidden="true"></i>
-            </a>
-          </div>
-          <div class="hero-social">
-            <a href="https://www.linkedin.com/in/bhargavi-sriram/" aria-label="Connect on LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-            <a href="https://github.com/bhargaviHQ" aria-label="View GitHub profile" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i></a>
-            <a href="mailto:bsriram@uw.edu" aria-label="Send an email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
-            <a href="https://medium.com/@bsriram1" aria-label="Read blog on Medium" target="_blank" rel="noopener noreferrer"><i class="fab fa-medium" aria-hidden="true"></i></a>
-          </div>
-        </div>
-        <div class="col-lg-5 hero-image-col text-center fade-in" style="transition-delay:.2s">
-          <div class="hero-image-wrapper">
-            <img src="images/user-pic-01.jpeg" alt="Bhargavi Sriram – profile photo" class="hero-photo">
-          </div>
-        </div>
+  <article class="job">
+    <div class="who">
+      <h3>Dell Technologies</h3>
+      <p class="title">Data Engineer, MSBA capstone</p>
+      <p class="meta">Apr 2025 to Jun 2025, Seattle, WA<br>With the University of Washington</p>
+      <p class="stack">Azure, CDC, MySQL, Cassandra, Python, LangGraph, LangChain</p>
+    </div>
+    <div>
+      <p class="intro">The data layer for AI agents that answer questions from live market data.</p>
+      <div class="did">
+        <div><h4>Live data</h4><p>Streamed stock prices and company financials with change data capture on Azure.</p></div>
+        <div><h4>Two stores</h4><p>MySQL for relational company data, Cassandra for write-heavy time series.</p></div>
+        <div><h4>Checked model output</h4><p>Validated responses from <b>three LLM providers</b> before agents used them.</p></div>
+        <div><h4>Live demo</h4><p>Presented to <b>2,000+ Dell attendees</b>, including company leadership.</p></div>
       </div>
     </div>
-    <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
-      <span>Scroll</span>
-      <i class="fas fa-chevron-down" aria-hidden="true"></i>
-    </a>
-  </section>
+  </article>
 
-  <!-- ============================================================
-       ABOUT SECTION
-  ============================================================ -->
-  <section id="about" class="section">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-label">Who am I?</span>
-        <h2 class="section-title">About Me</h2>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-lg-8 fade-in">
-          <p class="about-text">I'm a Senior Data Engineer &amp; Data Scientist with 7+ years of industry experience spanning Walmart Global Tech, EPAM Systems, and now Deep Sync, where I lead the AWS cloud migration of a 260MM+ U.S. consumer record platform. I hold an M.S. in Business Analytics from the University of Washington and a Masters by Research in CS&amp;E from IIT Madras. I specialize in building scalable data pipelines, optimizing ETL workflows, and delivering cloud-native solutions using Python, SQL, Spark, Airflow, and AWS/Azure.</p>
-          <p class="about-text">I'm equally passionate about the machine learning side — from engineering multi-agent agentic AI platforms with LangGraph to architecting RAG-powered LLM applications and publishing peer-reviewed research on blockchain network fairness at ICDCN 2025. I thrive at the intersection of Data Engineering and Data Science, building impactful, intelligent systems end to end.</p>
-        </div>
-      </div>
-      <div class="row g-3 mt-2 justify-content-center fade-in" style="transition-delay:.12s">
-        <div class="col-lg-3 col-md-6 col-6">
-          <div class="role-card">
-            <div class="role-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
-            <h4>Data Engineer</h4>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-6">
-          <div class="role-card">
-            <div class="role-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
-            <h4>Data Scientist</h4>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-6">
-          <div class="role-card">
-            <div class="role-icon"><i class="fas fa-code" aria-hidden="true"></i></div>
-            <h4>Software Engineer</h4>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-6">
-          <div class="role-card">
-            <div class="role-icon"><i class="fas fa-chart-bar" aria-hidden="true"></i></div>
-            <h4>Data Analyst</h4>
-          </div>
-        </div>
-      </div>
-      <div class="row mt-4 justify-content-center fade-in" style="transition-delay:.22s">
-        <div class="col-auto">
-          <div class="contact-strip">
-            <a href="https://www.linkedin.com/in/bhargavi-sriram/" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn">
-              <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
-            </a>
-            <a href="mailto:bsriram@uw.edu" class="contact-link" aria-label="Send email to bsriram@uw.edu">
-              <i class="fas fa-envelope" aria-hidden="true"></i> Email
-            </a>
-            <a href="https://github.com/bhargaviHQ" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="View GitHub profile">
-              <i class="fab fa-github" aria-hidden="true"></i> GitHub
-            </a>
-            <a href="https://medium.com/@bsriram1" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Read blog on Medium">
-              <i class="fab fa-medium" aria-hidden="true"></i> Blog
-            </a>
-          </div>
-        </div>
+  <article class="job">
+    <div class="who">
+      <h3>IIT Madras</h3>
+      <p class="title">Project Officer, Data and ML</p>
+      <p class="meta">Feb 2022 to Apr 2023, Chennai, India<br>Research sponsored by Accenture</p>
+      <p class="stack">Spark Streaming, Python, reinforcement learning, materialized views</p>
+    </div>
+    <div>
+      <p class="intro">Research on edge devices that detect and recover from their own faults.</p>
+      <div class="did">
+        <div><h4>Streaming telemetry</h4><p>Streamed sensor data through Spark into continuously trained models.</p></div>
+        <div><h4>Safe recovery</h4><p>Repeatable recovery steps, estimated to <b>halve manual intervention</b>.</p></div>
+        <div><h4>Live dashboard</h4><p>Materialized views serving <b>100+ concurrent users</b>.</p></div>
+        <div><h4>Whitepaper</h4><p>Co-authored the project's paper on self-healing systems.</p></div>
       </div>
     </div>
-  </section>
+  </article>
 
-  <!-- ============================================================
-       ACHIEVEMENTS SECTION
-  ============================================================ -->
-  <section id="achievements" class="section section-alt">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-label">What's New?</span>
-        <h2 class="section-title">Recent Achievements</h2>
+  <article class="job">
+    <div class="who">
+      <h3>Walmart Global Tech</h3>
+      <p class="title">Data Engineer II</p>
+      <p class="meta">May 2020 to Jul 2021, Chennai, India<br>Data Strategy and Insights, pricing</p>
+      <p class="stack">Spark SQL, Airflow, GCP, Parquet, ORC</p>
+    </div>
+    <div>
+      <p class="intro">The pipelines behind rollback pricing in Walmart's U.S. stores.</p>
+      <div class="bars">
+        <div><em>Heaviest pricing job after migration and tuning</em>
+          <div class="bar"><i style="--w:100%"></i>14 h</div><div class="bar now"><i style="--w:7%"></i>under 1 h</div></div>
       </div>
-      <div class="row g-4">
-        <div class="col-lg-4 col-md-6 fade-in">
-          <div class="achievement-card">
-            <div class="achievement-date">Jan 2025</div>
-            <div class="achievement-icon"><i class="fas fa-file-alt" aria-hidden="true"></i></div>
-            <h4>Published Research Paper</h4>
-            <p>Introduced 6 novel fairness metrics and Fair Spread Algorithms for decentralized jury selection. Published in ICDCN 2025 proceedings, ACM Digital Library.</p>
-            <a href="https://dl.acm.org/doi/10.1145/3700838.3700840" class="card-link" target="_blank" rel="noopener noreferrer">Read the Paper <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6 fade-in" style="transition-delay:.1s">
-          <div class="achievement-card">
-            <div class="achievement-date">Dec 2024</div>
-            <div class="achievement-icon"><i class="fab fa-aws" aria-hidden="true"></i></div>
-            <h4>AWS Certified Data Engineer</h4>
-            <p>Passed the AWS Certified Data Engineer – Associate exam with a score of <strong>877/1000</strong>, demonstrating expertise in cloud data architecture and pipeline design.</p>
-            <a href="https://www.credly.com/badges/78a4a9ac-f86b-4d83-bf39-9bc8c75d4c70" class="card-link" target="_blank" rel="noopener noreferrer">View Badge <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6 fade-in" style="transition-delay:.2s">
-          <div class="achievement-card">
-            <div class="achievement-date">Nov 2024</div>
-            <div class="achievement-icon"><i class="fas fa-trophy" aria-hidden="true"></i></div>
-            <h4>Won RIICC 2025</h4>
-            <p>Won the Russell Investments Intercollegiate Case Competition (RIICC 2025) at the University of Washington, presenting a data-driven investment strategy.</p>
-            <a href="https://medium.com/@bsriram1/case-solved-cracking-the-russell-investments-challenge-riicc-2024-f477c350eb18" class="card-link" target="_blank" rel="noopener noreferrer">Read the Story <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
-          </div>
-        </div>
+      <div class="did">
+        <div><h4>Move to Google Cloud</h4><p>Migrated <b>25+ pipelines</b> to Spark at petabyte scale, meeting every deadline.</p></div>
+        <div><h4>Spark tuning</h4><p>Earlier filtering, broadcast joins and columnar storage.</p></div>
+        <div><h4>Daily pricing</h4><p>Processed <b>10+ TB a day</b> in Airflow for 1,000+ rollback items.</p></div>
+        <div><h4>Shorter runs</h4><p>Parallel steps cut end-to-end time by <b>80%</b>.</p></div>
       </div>
     </div>
-  </section>
+  </article>
 
-  <!-- ============================================================
-       PROJECTS SECTION
-  ============================================================ -->
-  <section id="projects" class="section">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-label">Work</span>
-        <h2 class="section-title">Recent Projects</h2>
-      </div>
-
-      <p class="subsection-title fade-in">Featured</p>
-      <div class="row g-4 mb-4">
-        <div class="col-lg-4 col-md-6 fade-in">
-          <div class="project-card featured">
-            <div class="project-image" style="background-image: url(images/air.jpg)" role="img" aria-label="Multi-Agent Financial AI project preview">
-              <div class="project-overlay">
-                <a href="https://github.com/bhargaviHQ" class="overlay-link" target="_blank" rel="noopener noreferrer" aria-label="View Multi-Agent Financial AI project on GitHub">
-                  <i class="fab fa-github" aria-hidden="true"></i> GitHub
-                </a>
-              </div>
-            </div>
-            <div class="project-body">
-              <h4 class="project-title">Multi-Agent Financial AI – Dell Capstone</h4>
-              <p class="project-desc">Architected a real-time Azure financial data platform using CDC (MySQL + Cassandra). Built a multi-agent agentic AI system with LangGraph and multi-LLM ETL pipelines (DeepSeek, HuggingFace, Groq), improving data access speed by <strong>70%</strong>.</p>
-              <div class="project-tags">
-                <span class="tag">LangGraph</span><span class="tag">Azure</span><span class="tag">CDC</span><span class="tag">LLM</span><span class="tag">Agentic AI</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6 fade-in" style="transition-delay:.1s">
-          <div class="project-card featured">
-            <div class="project-image" style="background-image: url(images/sentiment.jpg)" role="img" aria-label="NLP Sentiment Analysis project preview">
-              <div class="project-overlay">
-                <a href="https://github.com/bhargaviHQ/nlp-sentiment-scraping-techcrunch" class="overlay-link" target="_blank" rel="noopener noreferrer" aria-label="View NLP project on GitHub">
-                  <i class="fab fa-github" aria-hidden="true"></i> GitHub
-                </a>
-              </div>
-            </div>
-            <div class="project-body">
-              <h4 class="project-title">NLP Sentiment Analysis – TechCrunch</h4>
-              <p class="project-desc">Scraped 9,000+ articles (5M+ words) using BeautifulSoup. Built a Streamlit dashboard visualizing sentiments, top companies, and author contributions.</p>
-              <div class="project-tags">
-                <span class="tag">NLP</span><span class="tag">Python</span><span class="tag">MongoDB</span><span class="tag">Streamlit</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6 fade-in" style="transition-delay:.1s">
-          <div class="project-card featured">
-            <div class="project-image" style="background-image: url(images/air.jpg)" role="img" aria-label="Airflow BigQuery pipeline project preview">
-              <div class="project-overlay">
-                <a href="https://github.com/bhargaviHQ/airflow-data-pipelines/tree/main/airflow-etl-bigquery" class="overlay-link" target="_blank" rel="noopener noreferrer" aria-label="View Airflow project on GitHub">
-                  <i class="fab fa-github" aria-hidden="true"></i> GitHub
-                </a>
-              </div>
-            </div>
-            <div class="project-body">
-              <h4 class="project-title">Airflow BigQuery Data Pipeline</h4>
-              <p class="project-desc">Automated BigQuery pipeline for daily rising search terms, cutting retrieval time by <strong>90%</strong>. Cleaned 10,000+ records/week and processed 206M+ records for trend analysis.</p>
-              <div class="project-tags">
-                <span class="tag">Airflow</span><span class="tag">BigQuery</span><span class="tag">ETL</span><span class="tag">Python</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6 fade-in" style="transition-delay:.2s">
-          <div class="project-card featured">
-            <div class="project-image" style="background-image: url(images/eth.jpg)" role="img" aria-label="Decentralized Jury Selection project preview">
-              <div class="project-overlay">
-                <a href="https://github.com/bhargaviHQ/Decentralized-Jury-Selection" class="overlay-link" target="_blank" rel="noopener noreferrer" aria-label="View Decentralized Jury project on GitHub">
-                  <i class="fab fa-github" aria-hidden="true"></i> GitHub
-                </a>
-                <a href="https://dl.acm.org/doi/10.1145/3700838.3700840" class="overlay-link overlay-link-2" target="_blank" rel="noopener noreferrer" aria-label="Read research paper">
-                  <i class="fas fa-file-alt" aria-hidden="true"></i> Paper
-                </a>
-              </div>
-            </div>
-            <div class="project-body">
-              <h4 class="project-title">Decentralized Jury Selection</h4>
-              <p class="project-desc">Built network graphs with 7M Ethereum nodes. Introduced 6 fairness metrics and Fair Spread Algorithms. Research published at ICDCN 2025 (ACM).</p>
-              <div class="project-tags">
-                <span class="tag">Blockchain</span><span class="tag">Network Graphs</span><span class="tag">Algorithms</span><span class="tag">Published</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <p class="subsection-title fade-in">More Projects</p>
-      <div class="row g-4">
-        <div class="col-lg-4 col-md-6 fade-in">
-          <div class="project-card">
-            <div class="project-image" style="background-image: url(images/rag.jpg)" role="img" aria-label="RAG LLM Assistant project preview">
-              <div class="project-overlay">
-                <a href="https://github.com/bhargaviHQ/rag-llm-assistant-with-snowflake-cortex" class="overlay-link" target="_blank" rel="noopener noreferrer" aria-label="View RAG LLM project on GitHub">
-                  <i class="fab fa-github" aria-hidden="true"></i> GitHub
-                </a>
-              </div>
-            </div>
-            <div class="project-body">
-              <h4 class="project-title">RAG LLM Assistant</h4>
-              <p class="project-desc">AI-powered e-commerce chat assistant using a RAG framework with Snowflake Cortex Search. Processed 100+ product manuals with metadata tagging for context-aware responses.</p>
-              <div class="project-tags">
-                <span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">Snowflake</span><span class="tag">AI</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6 fade-in" style="transition-delay:.1s">
-          <div class="project-card">
-            <div class="project-image" style="background-image: url(images/cluster.jpg)" role="img" aria-label="Santander product recommendation project preview">
-              <div class="project-overlay">
-                <a href="https://github.com/bhargaviHQ/ml-algorithms-playground/blob/main/Santander_Product_Recommendation.ipynb" class="overlay-link" target="_blank" rel="noopener noreferrer" aria-label="View Santander project on GitHub">
-                  <i class="fab fa-github" aria-hidden="true"></i> GitHub
-                </a>
-              </div>
-            </div>
-            <div class="project-body">
-              <h4 class="project-title">Santander Product Recommendation</h4>
-              <p class="project-desc">RFM analysis + K-means clustering to identify customer segments. Recommended products to 1M+ customers using user-based and item-based collaborative filtering.</p>
-              <div class="project-tags">
-                <span class="tag">ML</span><span class="tag">K-means</span><span class="tag">RFM</span><span class="tag">Recommendation</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6 fade-in" style="transition-delay:.2s">
-          <div class="project-card">
-            <div class="project-image" style="background-image: url(images/spot.jpg)" role="img" aria-label="Spotify trend analysis project preview">
-              <div class="project-overlay">
-                <a href="https://github.com/bhargaviHQ/ml-algorithms-playground/tree/main/spotify-analysis" class="overlay-link" target="_blank" rel="noopener noreferrer" aria-label="View Spotify project on GitHub">
-                  <i class="fab fa-github" aria-hidden="true"></i> GitHub
-                </a>
-              </div>
-            </div>
-            <div class="project-body">
-              <h4 class="project-title">Spotify Trend Analysis</h4>
-              <p class="project-desc">Automated Airflow pipeline for daily Spotify data ingestion, reducing manual retrieval time by <strong>90%</strong>. Processed 206M+ records with 99% pipeline reliability.</p>
-              <div class="project-tags">
-                <span class="tag">Airflow</span><span class="tag">Python</span><span class="tag">Data Pipeline</span><span class="tag">Analytics</span>
-              </div>
-            </div>
-          </div>
-        </div>
+  <article class="job">
+    <div class="who">
+      <h3>EPAM Systems</h3>
+      <p class="title">Software Engineer, Data</p>
+      <p class="meta">Apr 2018 to May 2020, Hyderabad, India<br>Client: Chevron</p>
+      <p class="stack">Azure Data Factory, Azure Data Lake, Impala, Power BI, Solr, Azure Cognitive Search</p>
+    </div>
+    <div>
+      <p class="intro">Moved Chevron's oil-field data and search to Azure.</p>
+      <div class="did">
+        <div><h4>Central data lake</h4><p><b>6+ pipelines</b> bringing 5 to 10 TB of telemetry and well logs into one place.</p></div>
+        <div><h4>Faster loads</h4><p>Incremental loads and tuned parallelism raised throughput <b>~40%</b>.</p></div>
+        <div><h4>Quicker dashboards</h4><p>Impala tuning cut Power BI query time by <b>~75%</b>.</p></div>
+        <div><h4>Search migration</h4><p>Moved two Solr apps to Azure Cognitive Search, <b>~50% faster</b>.</p></div>
       </div>
     </div>
-  </section>
+  </article>
+</div></section>
 
-  <!-- ============================================================
-       ACADEMIC OUTREACH SECTION
-  ============================================================ -->
-  <section id="outreach" class="section section-alt">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-label">Workshops &amp; Guest Lectures</span>
-        <h2 class="section-title">Academic Outreach</h2>
-      </div>
-      <div class="row g-4">
-        <div class="col-lg-6 fade-in">
-          <div class="outreach-card">
-            <h4>Blockchain Workshops at IIT Madras <span class="year-badge">2022–2023</span></h4>
-            <p>Organized and led blockchain workshops for 150+ undergraduate and postgraduate students at IIT Madras, introducing blockchain technology and its latest advancements. Pictured below with the IITM Blockchain Club team.</p>
-            <img src="images/img-workshop.jpg" alt="IITM Blockchain Club team photo at IIT Madras workshop" class="img-fluid rounded mt-3" loading="lazy">
-          </div>
-        </div>
-        <div class="col-lg-6 fade-in" style="transition-delay:.15s">
-          <div class="outreach-card">
-            <h4>Two-Day Workshop at SSN College <span class="year-badge">Feb 2023</span></h4>
-            <p>Delivered a session at the two-day workshop "Blockchain Technology and its Applications" at SSN College, Chennai. Facilitated hands-on sessions using Solidity, Web3, and MetaMask.</p>
-            <div class="d-flex gap-2 mt-3 flex-wrap">
-              <img src="images/ssn-college.jpg" alt="Bhargavi presenting at SSN College blockchain workshop" class="img-fluid rounded" style="max-width:48%" loading="lazy">
-              <img src="images/ssn-certificate.png" alt="SSN College workshop appreciation certificate" class="img-fluid rounded" style="max-width:48%" loading="lazy">
-            </div>
-          </div>
-        </div>
-      </div>
+<section id="hugging-face" class="hf"><div class="wrap">
+  <div class="head"><h2>Hugging Face</h2><p>Small language models for SQL, scored by running the queries they write.</p></div>
+  <article class="feat">
+    <div>
+      <h3>duckdb-text2sql</h3>
+      <p>Ask in English, get DuckDB SQL, from a <b>0.8B model</b> that runs in your browser. Fine-tuned only on examples whose results were checked by running them. Reinforcement learning then added <b>2.4 points</b>.</p>
+      <div class="go"><a href="https://huggingface.co/spaces/bhargavis/duckdb-text2sql">Try it in your browser</a><a href="https://github.com/bhargaviHQ/huggingface-projects/tree/main/duckdb-text2sql">Code</a><a href="https://huggingface.co/bhargavis/duckdb-text2sql-qwen3.5-0.8b-lora">Model</a><a href="https://huggingface.co/datasets/bhargavis/spider-duckdb">Dataset</a></div>
     </div>
-  </section>
-
-  <!-- ============================================================
-       WORK EXPERIENCE SECTION
-  ============================================================ -->
-  <section id="experience" class="section">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-label">Experience</span>
-        <h2 class="section-title">Work Experience</h2>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item fade-in">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <h4 class="timeline-role">Senior Data Engineer</h4>
-              <span class="timeline-period">Aug 2025 – Present</span>
-            </div>
-            <p class="timeline-company"><i class="fas fa-building" aria-hidden="true"></i> Deep Sync · Kirkland, WA</p>
-            <ul class="timeline-bullets">
-              <li>Leading AWS cloud migration of a 260MM+ U.S. consumer record platform, re-architecting EMR-based PySpark pipelines to improve throughput, reduce compute costs, and scale to terabyte-level processing. Implementing auto-scaling cluster configurations and partition optimization strategies that cut job runtimes and AWS spend significantly.</li>
-              <li>Designed and hardened production data infrastructure on AWS, enforcing data quality gates, pipeline observability (CloudWatch metrics + alerting), and IAM-based access controls.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="timeline-item fade-in" style="transition-delay:.05s">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <h4 class="timeline-role">Data Engineer – MSBA Capstone</h4>
-              <span class="timeline-period">Apr 2025 – Jun 2025</span>
-            </div>
-            <p class="timeline-company"><i class="fas fa-building" aria-hidden="true"></i> Dell Technologies · Remote</p>
-            <ul class="timeline-bullets">
-              <li>Architected a real-time financial data infrastructure on Azure using CDC to stream live stock prices and financials into a dual-database layer (MySQL + Cassandra). Designed optimized data models that improved analyst data access speed by 70%.</li>
-              <li>Built a scalable ETL pipeline to ingest, normalize, and load multi-model LLM outputs (DeepSeek, HuggingFace, Groq) into MySQL and Cassandra, improving data quality and query accuracy by 35%.</li>
-              <li>Engineered a multi-agent agentic AI platform on Azure using LangGraph and LLM APIs, with end-to-end data pipelines feeding structured financial datasets into autonomous agents for real-time investment analysis.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="timeline-item fade-in" style="transition-delay:.1s">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <h4 class="timeline-role">Project Officer – ML &amp; Software Engineer</h4>
-              <span class="timeline-period">Feb 2022 – Apr 2023</span>
-            </div>
-            <p class="timeline-company"><i class="fas fa-building" aria-hidden="true"></i> IITM Pravartak Technologies · Sponsored by Accenture</p>
-            <ul class="timeline-bullets">
-              <li>Led ML and software engineering projects at India's first deep-tech startup incubator</li>
-              <li>Built blockchain-based distributed systems and large-scale network analysis tools</li>
-              <li>Published peer-reviewed research on decentralized fairness at ICDCN 2025 (ACM)</li>
-            </ul>
-          </div>
-        </div>
-        <div class="timeline-item fade-in" style="transition-delay:.1s">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <h4 class="timeline-role">Data Engineer II</h4>
-              <span class="timeline-period">May 2020 – Jul 2021</span>
-            </div>
-            <p class="timeline-company"><i class="fas fa-building" aria-hidden="true"></i> Walmart Global Tech India</p>
-            <ul class="timeline-bullets">
-              <li>Engineered large-scale data pipelines processing millions of records daily</li>
-              <li>Optimized ETL workflows, reducing pipeline latency and improving data freshness</li>
-              <li>Collaborated on enterprise data platform modernization initiatives</li>
-            </ul>
-          </div>
-        </div>
-        <div class="timeline-item fade-in" style="transition-delay:.2s">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <h4 class="timeline-role">Software Engineer – Data Engineering</h4>
-              <span class="timeline-period">Apr 2018 – May 2020</span>
-            </div>
-            <p class="timeline-company"><i class="fas fa-building" aria-hidden="true"></i> EPAM Systems</p>
-            <ul class="timeline-bullets">
-              <li>Built and maintained scalable ETL pipelines using Python and Apache Spark</li>
-              <li>Delivered end-to-end data engineering solutions for enterprise clients across industries</li>
-              <li>Deployed cloud-native solutions on AWS and Azure platforms</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+    <div class="chart">
+      <h4>Questions answered correctly on databases the model never saw</h4>
+      <div class="row"><span>Base model <b>33%</b></span><u><i style="--w:33.2%"></i></u></div>
+      <div class="row now"><span>Fine-tuned <b>67%</b></span><u><i style="--w:66.5%"></i></u></div>
+      <p>895 questions over 20 databases, Spider-DuckDB validation.</p>
     </div>
-  </section>
+  </article>
+  <div class="trio">
+    <article><h3>schema-retrieval</h3><p>Which tables does a question need? Showing the model only those raised SQL accuracy from <b>54% to 63%</b>.</p>
+      <div class="go"><a href="https://github.com/bhargaviHQ/huggingface-projects/tree/main/schema-retrieval">Code</a><a href="https://huggingface.co/bhargavis/schema-retrieval-bge-small">Model</a><a href="https://huggingface.co/datasets/bhargavis/schema-retrieval-eval">Dataset</a></div></article>
+    <article><h3>sql-repair</h3><p>Can a small model fix its own SQL errors? No, but trying again after a failure raised accuracy from <b>66.6% to 71.3%</b>.</p>
+      <div class="go"><a href="https://github.com/bhargaviHQ/huggingface-projects/tree/main/sql-repair">Code and results</a></div></article>
+    <article><h3>rl-study</h3><p>Does reinforcement learning teach new queries, or sharpen old ones? <b>In progress.</b></p>
+      <div class="go"><a href="https://github.com/bhargaviHQ/huggingface-projects/tree/main/rl-study">Code and method</a></div></article>
+  </div>
+</div></section>
 
-  <!-- ============================================================
-       EDUCATION & SKILLS SECTION
-  ============================================================ -->
-  <section id="education" class="section section-alt">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-label">Education</span>
-        <h2 class="section-title">Education &amp; Skills</h2>
-      </div>
+<section id="projects"><div class="wrap">
+  <div class="head"><h2>Projects</h2></div>
+  <div class="proj">
+    <article class="card">
+      <div class="art"><div class="flow"><span>OpenSky</span><i></i><span>Kafka</span><i></i><span>Flink</span><i></i><span>ClickHouse</span><i></i><span>Grafana</span></div><p class="cap">Live aircraft positions, every 10 seconds</p></div>
+      <div class="body"><h3><a href="https://github.com/bhargaviHQ/flink-opensky-vector-stream">Real-time flight tracking</a></h3>
+      <p>Spots steep climbs and descents and counts flights per country, live.</p><p class="tech">Flink, Kafka, ClickHouse, Grafana, Docker</p></div>
+    </article>
+    <article class="card">
+      <div class="art"><svg id="files" role="img" aria-label="1,119 small squares, one per file, with 4 highlighted"></svg><p class="cap">A 3-day query opens <b>4 files</b>, down from 1,119</p></div>
+      <div class="body"><h3><a href="https://github.com/bhargaviHQ/deep-dive-lakehouse">Lakehouse optimization lab</a></h3>
+      <p>Switch on a storage optimization and watch the query get cheaper.</p><p class="tech">DuckDB, Parquet, Streamlit, Python</p></div>
+    </article>
+    <article class="card">
+      <div class="art"><div><span class="c">question</span><br><span class="s">"renewable energy developments worldwide"</span><br><br><span class="c">answered from</span><br>the closest GDELT events in Pinecone</div></div>
+      <div class="body"><h3><a href="https://github.com/bhargaviHQ/gdelt-vector-stream">World news vector search</a></h3>
+      <p>Ask about world events and get answers from the latest news data.</p><p class="tech">Pinecone, Sentence Transformers, FastAPI, Python</p></div>
+    </article>
+    <article class="card">
+      <div class="art"><div><span class="c">you run</span><br><span class="k">INSERT INTO</span> orders ...<br><br><span class="c">you change your mind</span><br><span class="k">DELETE FROM</span> orders <span class="k">WHERE</span> ...</div></div>
+      <div class="body"><h3><a href="https://github.com/bhargaviHQ/almostsql">AlmostSQL</a></h3>
+      <p>Manage a MySQL database in plain English, with undo.</p><p class="tech">LangChain, Llama 3.3, MySQL, Streamlit</p></div>
+    </article>
+  </div>
+</div></section>
 
-      <div class="timeline mb-5">
-        <div class="timeline-item fade-in">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <h4 class="timeline-role">M.S. Business Analytics</h4>
-              <span class="timeline-period">Jun 2024 – Jun 2025</span>
-            </div>
-            <p class="timeline-company"><i class="fas fa-university" aria-hidden="true"></i> University of Washington – Michael G. Foster School of Business, Seattle, WA</p>
-          </div>
-        </div>
-        <div class="timeline-item fade-in" style="transition-delay:.1s">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <h4 class="timeline-role">Masters by Research – CS&amp;E</h4>
-              <span class="timeline-period">Aug 2021 – Jul 2024</span>
-            </div>
-            <p class="timeline-company"><i class="fas fa-university" aria-hidden="true"></i> Indian Institute of Technology Madras, Chennai, India</p>
-          </div>
-        </div>
-        <div class="timeline-item fade-in" style="transition-delay:.2s">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <h4 class="timeline-role">B.Tech. Computer Science</h4>
-              <span class="timeline-period">Jul 2013 – May 2017</span>
-            </div>
-            <p class="timeline-company"><i class="fas fa-university" aria-hidden="true"></i> University of Delhi, Delhi, India</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-header text-center mt-4">
-        <span class="section-label">My Specialty</span>
-        <h2 class="section-title">Top Skills</h2>
-      </div>
-      <div class="skills-grid fade-in">
-        <div class="skill-category">
-          <h5 class="skill-cat-title">Languages</h5>
-          <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">SQL</span>
-            <span class="skill-tag">R</span>
-            <span class="skill-tag">Scala</span>
-            <span class="skill-tag">JavaScript</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h5 class="skill-cat-title">Data Engineering</h5>
-          <div class="skill-tags">
-            <span class="skill-tag">Apache Spark</span>
-            <span class="skill-tag">Airflow</span>
-            <span class="skill-tag">dbt</span>
-            <span class="skill-tag">BigQuery</span>
-            <span class="skill-tag">Snowflake</span>
-            <span class="skill-tag">ETL / ELT</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h5 class="skill-cat-title">Cloud &amp; DevOps</h5>
-          <div class="skill-tags">
-            <span class="skill-tag">AWS</span>
-            <span class="skill-tag">Azure</span>
-            <span class="skill-tag">GCP</span>
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">Git</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h5 class="skill-cat-title">ML &amp; AI</h5>
-          <div class="skill-tags">
-            <span class="skill-tag">scikit-learn</span>
-            <span class="skill-tag">TensorFlow</span>
-            <span class="skill-tag">NLP</span>
-            <span class="skill-tag">LLM / RAG</span>
-            <span class="skill-tag">Collaborative Filtering</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h5 class="skill-cat-title">Visualization</h5>
-          <div class="skill-tags">
-            <span class="skill-tag">Tableau</span>
-            <span class="skill-tag">Power BI</span>
-            <span class="skill-tag">Looker</span>
-            <span class="skill-tag">Streamlit</span>
-            <span class="skill-tag">Matplotlib</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h5 class="skill-cat-title">Databases</h5>
-          <div class="skill-tags">
-            <span class="skill-tag">PostgreSQL</span>
-            <span class="skill-tag">MongoDB</span>
-            <span class="skill-tag">MySQL</span>
-            <span class="skill-tag">Hive</span>
-            <span class="skill-tag">Redis</span>
-          </div>
-        </div>
-      </div>
+<section id="research"><div class="wrap">
+  <div class="head"><h2>Research and education</h2></div>
+  <div class="edu">
+    <div class="paper">
+      <h3>Fair and Representative Jury Selection for Decentralized Justice</h3>
+      <p>With John Augustine, ICDCN 2025. Algorithms and six new metrics for picking a fair, representative group from a network.</p>
+      <div class="go"><a href="https://dl.acm.org/doi/10.1145/3700838.3700840">Read the paper</a><a href="https://github.com/bhargaviHQ/Decentralized-Jury-Selection">Code</a></div>
     </div>
-  </section>
-
-  <!-- ============================================================
-       FOOTER
-  ============================================================ -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <span class="brand-initials" aria-hidden="true">BS</span>
-        <span class="footer-name">Bhargavi Sriram</span>
-      </div>
-      <div class="footer-social">
-        <a href="https://www.linkedin.com/in/bhargavi-sriram/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-        <a href="https://github.com/bhargaviHQ" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i></a>
-        <a href="mailto:bsriram@uw.edu" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
-        <a href="https://medium.com/@bsriram1" aria-label="Medium Blog" target="_blank" rel="noopener noreferrer"><i class="fab fa-medium" aria-hidden="true"></i></a>
-      </div>
-      <p class="footer-copy">© 2025 Bhargavi Sriram · Seattle, WA</p>
+    <div>
+      <div class="deg"><strong>University of Washington</strong><span>M.S., Business Analytics, 2025</span></div>
+      <div class="deg"><strong>IIT Madras</strong><span>M.S. by Research, Computer Science and Engineering, 2024</span></div>
+      <div class="deg"><strong>University of Delhi</strong><span>B.Tech, Computer Science, 2017</span></div>
+      <div class="deg"><strong><a href="https://www.credly.com/badges/78a4a9ac-f86b-4d83-bf39-9bc8c75d4c70">AWS Certified Data Engineer</a></strong><span>Associate, valid to December 2027</span></div>
     </div>
-  </footer>
+  </div>
+</div></section>
+</main>
 
-  <!-- Bootstrap 5 JS Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Portfolio JS -->
-  <script src="js/portfolio.js"></script>
+<footer id="contact"><div class="wrap">
+  <h2>Have a slow pipeline?</h2>
+  <p>Email or LinkedIn is the quickest way to reach me.</p>
+  <div class="go"><a href="mailto:bsriram@uw.edu">Email</a><a href="https://www.linkedin.com/in/bhargavi-sriram/">LinkedIn</a><a href="https://github.com/bhargaviHQ">GitHub</a><a href="https://huggingface.co/bhargavis">Hugging Face</a><a href="https://medium.com/@bsriram1">Medium</a></div>
+</div></footer>
 
+<script>{
+const queries = [
+  {name:"speedups.sql", sql:"SELECT job, before, after\nFROM work\nWHERE result = 'faster'\nORDER BY hours_before DESC;",
+   cols:["job","before","after"], rows:[["Monthly 2B-record build","~30 days","under 10 h"],["Property data build","25 h","3 h"],["Walmart pricing job","14 h","under 1 h"],["p95 at 50 users","4.4 s","0.18 s"]]},
+  {name:"companies.sql", sql:"SELECT company, data, years\nFROM experience\nORDER BY started DESC;",
+   cols:["company","data","years"], rows:[["Deep Sync","Consumer identity","2025 to 2026"],["Dell (capstone)","Market data","2025"],["IIT Madras","Sensor telemetry","2022 to 2023"],["Walmart","Retail pricing","2020 to 2021"],["EPAM","Oil telemetry","2018 to 2020"]]},
+  {name:"open_source.sql", sql:"SELECT project, what_i_work_on\nFROM contributions\nWHERE author = 'bhargaviHQ';",
+   cols:["project","what_i_work_on"], rows:[["Apache Airflow","SQL data quality checks, SQLAlchemy support"],["Ibis","SQL compiler, upserts, backend behavior"],["Polars","List operation schemas in Rust"]]}
+];
+const tabs = document.querySelector(".tabs"), sqlEl = document.getElementById("sql"), out = document.getElementById("out");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const paint = t => t.replace(/('[^']*')|\b(SELECT|FROM|WHERE|ORDER BY|DESC)\b/g, (m, s) => `<span class="${s ? "s" : "k"}">${m}</span>`);
+const table = q => `<table><thead><tr>${q.cols.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${q.rows.map(r => `<tr>${r.map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+let timer;
+const show = (i, type) => {
+  const q = queries[i];
+  clearInterval(timer);
+  [...tabs.children].forEach((b, n) => { b.setAttribute("aria-selected", n === i); b.tabIndex = n === i ? 0 : -1; });
+  if (!type || still.matches) { sqlEl.innerHTML = paint(q.sql); out.innerHTML = table(q); return; }
+  let n = 0; out.innerHTML = "";
+  timer = setInterval(() => {
+    n += 4; sqlEl.innerHTML = paint(q.sql.slice(0, n));
+    if (n >= q.sql.length) { clearInterval(timer); out.innerHTML = table(q); }
+  }, 18);
+};
+tabs.innerHTML = queries.map(q => `<button type="button" role="tab" aria-controls="out">${q.name}</button>`).join("");
+[...tabs.children].forEach((b, i) => {
+  b.onclick = () => show(i, true);
+  b.onkeydown = e => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (d) { const n = (i + d + queries.length) % queries.length; show(n, true); tabs.children[n].focus(); }
+  };
+});
+show(0, false);
+
+const files = document.getElementById("files"), total = 1119, hit = new Set([612, 613, 614, 615]);
+const drawFiles = () => {
+  const w = files.clientWidth, h = files.clientHeight;
+  if (!w) return;
+  let s = Math.floor(Math.sqrt(w * h / total));
+  while (Math.ceil(total / Math.floor(w / s)) * s > h) s -= .25;
+  const per = Math.floor(w / s);
+  let off = "", on = "";
+  for (let i = 0; i < total; i++) {
+    const p = `M${(i % per) * s} ${Math.floor(i / per) * s}h${s - 1.5}v${s - 1.5}h-${s - 1.5}z`;
+    if (hit.has(i)) on += p; else off += p;
+  }
+  files.innerHTML = `<path d="${off}" fill="#3a3a3e"/><path d="${on}" fill="#ff6b9d"/>`;
+};
+const fileSize = new ResizeObserver(drawFiles); fileSize.observe(files);
+
+const navLinks = [...document.querySelectorAll('nav a[href^="#"]')].slice(1);
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
+}), {rootMargin: "-45% 0px -50% 0px"});
+document.querySelectorAll("section[id],footer[id],header[id]").forEach(s => seen.observe(s));
+}</script>
 </body>
 </html>
